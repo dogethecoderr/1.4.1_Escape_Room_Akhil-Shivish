@@ -66,9 +66,34 @@ public class EscapeRoom
     while (play)
     {
       /* TODO: get all the commands working */
-	  /* Your code here */
-    
-      
+      /* Basic movement code - Akhil: start here */
+      System.out.print("Enter a command (right, left, up, down, pickup, quit): ");
+      String command = UserInput.getValidInput(validCommands);
+
+      if (command.equals("right") || command.equals("r"))
+      {
+        score += game.movePlayer(m, 0);
+      }
+      else if (command.equals("left") || command.equals("l"))
+      {
+        score += game.movePlayer(-m, 0);
+      }
+      else if (command.equals("up") || command.equals("u"))
+      {
+        score += game.movePlayer(0, -m);
+      }
+      else if (command.equals("down") || command.equals("d"))
+      {
+        score += game.movePlayer(0, m);
+      }
+      else if (command.equals("pickup") || command.equals("p"))
+      {
+        score += game.pickupPrize();
+      }
+      else if (command.equals("quit") || command.equals("q"))
+      {
+        play = false;
+      }
     }
 
   
@@ -80,4 +105,3 @@ public class EscapeRoom
   }
 }
 
-        

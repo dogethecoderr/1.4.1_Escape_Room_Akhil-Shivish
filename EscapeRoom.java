@@ -99,10 +99,9 @@ public class EscapeRoom
         play = false;
       }
 
-      if (game.isTrap(px, py))
-      {
-        System.out.println("A trap is near");
-        score += game.springTrap(px, py);
+      if (game.isTrap(px+1, py)){
+        int trap_x = px + 1;
+        int trap_y = py;
       }
 
      

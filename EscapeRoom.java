@@ -67,7 +67,7 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
       /* Basic movement code - Akhil: start here */
-      System.out.print("Enter a command (right, left, up, down, pickup, quit): ");
+      System.out.print("Enter a command (right (r), left (l), up (u), down (d), pickup (p), quit (q)): ");
       String command = UserInput.getValidInput(validCommands);
 
       if (command.equals("right") || command.equals("r"))
@@ -90,10 +90,22 @@ public class EscapeRoom
       {
         score += game.pickupPrize();
       }
+      else if (command.equals("help") || command.equals("?"))
+      {
+        System.out.println("Valid commands are: right (r), left (l), up (u), down (d), pickup (p), quit (q)");
+      }
       else if (command.equals("quit") || command.equals("q"))
       {
         play = false;
       }
+
+      if (game.isTrap(px, py))
+      {
+        System.out.println("A trap is near");
+        score += game.springTrap(px, py);
+      }
+
+     
     }
 
   

@@ -58,7 +58,7 @@ public class EscapeRoom
 
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
-    "jump", "jr", "jumpleft", "jl", "jumpup", "ju", "jumpdown", "jd",
+    "jump right", "jr", "jump left", "jl", "jump up", "ju", "jump down", "jd",
     "pickup", "p", "quit", "q", "replay", "help", "?"};
   
     // set up game
@@ -67,7 +67,7 @@ public class EscapeRoom
     {
       /* TODO: get all the commands working */
       /* Basic movement code - Akhil: start here */
-      System.out.print("Enter a command (right (r), left (l), up (u), down (d), pickup (p), quit (q)): ");
+      System.out.print("Enter a command (right (r), left (l), up (u), down (d), jump right (jr), jump left (jl), jump up (ju), jump down (jd), pickup (p), quit (q)): ");
       String command = UserInput.getValidInput(validCommands);
 
       if (command.equals("right") || command.equals("r"))
@@ -86,13 +86,29 @@ public class EscapeRoom
       {
         score += game.movePlayer(0, m);
       }
+      else if (command.equals("jump right") || command.equals("jr"))
+      {
+        score += game.movePlayer(2 * m, 0);
+      }
+      else if (command.equals("jump left") || command.equals("jl"))
+      {
+        score += game.movePlayer(-2 * m, 0);
+      }
+      else if (command.equals("jump up") || command.equals("ju"))
+      {
+        score += game.movePlayer(0, -2 * m);
+      }
+      else if (command.equals("jump down") || command.equals("jd"))
+      {
+        score += game.movePlayer(0, 2 * m);
+      }
       else if (command.equals("pickup") || command.equals("p"))
       {
         score += game.pickupPrize();
       }
       else if (command.equals("help") || command.equals("?"))
       {
-        System.out.println("Valid commands are: right (r), left (l), up (u), down (d), pickup (p), quit (q)");
+        System.out.println("Valid commands are: right (r), left (l), up (u), down (d), jump right (jr), jump left (jl), jump up (ju), jump down (jd), pickup (p), quit (q), replay, help (?)");
       }
       else if (command.equals("quit") || command.equals("q"))
       {

@@ -68,6 +68,7 @@ public class EscapeRoom
       /* TODO: get all the commands working */
       /* Basic movement code - Akhil: start here */
       System.out.print("Enter a command (right (r), left (l), up (u), down (d), jump right (jr), jump left (jl), jump up (ju), jump down (jd), pickup (p), quit (q)): ");
+      System.out.println("Score: " + score);
       String command = UserInput.getValidInput(validCommands);
 
       if (command.equals("right") || command.equals("r"))
@@ -115,14 +116,14 @@ public class EscapeRoom
         play = false;
       }
 
-      game.springTrap(px, py);
+      score +=game.springTrap(px, py);
       
-       //Check for location of the trap if the player is next to any trap square (istrap method) and if so, spring the trap (springTrap method)
+       // Check for location of the trap if the player is next to any trap square (istrap method) and if so, spring the trap (springTrap method)
       game.isTrap(60, 0);
       game.isTrap(-60, 0);
       game.isTrap(0, 60);
       game.isTrap(0, -60);
-
+      
     }
 
     score += game.endGame();

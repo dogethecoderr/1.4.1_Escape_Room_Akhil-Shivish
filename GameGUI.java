@@ -242,7 +242,7 @@ public class GameGUI extends JComponent
     // check all traps, some of which may be already sprung
     for (Rectangle r: traps)
     {
-      DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + px + " py:" + py);
+      // DEBUG: System.out.println("trapx:" + r.getX() + " trapy:" + r.getY() + "\npx: " + px + " py:" + py);
       if (r.contains(px, py))
       {
         // zero size traps indicate it has been sprung, cannot spring again, so ignore
@@ -255,7 +255,7 @@ public class GameGUI extends JComponent
       }
     }
     // no trap here, penalty
-    System.out.println("THERE IS NO TRAP HERE TO SPRING");
+    // System.out.println("THERE IS NO TRAP HERE TO SPRING");
     return -trapVal;
   }
 

@@ -99,15 +99,15 @@ public class EscapeRoom
         play = false;
       }
 
-      if (game.isTrap(px+1, py)){
-        int trap_x = px + 1;
-        int trap_y = py;
-      }
+      game.springTrap(px, py);
+      
+       //Check for location of the trap if the player is next to any trap square (istrap method) and if so, spring the trap (springTrap method)
+      game.isTrap(60, 0);
+      game.isTrap(-60, 0);
+      game.isTrap(0, 60);
+      game.isTrap(0, -60);
 
-     
     }
-
-  
 
     score += game.endGame();
 
@@ -115,4 +115,5 @@ public class EscapeRoom
     System.out.println("steps=" + game.getSteps());
   }
 }
+
 

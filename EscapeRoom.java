@@ -105,7 +105,7 @@ public class EscapeRoom
       }
       else if (command.equals("pickup") || command.equals("p"))
       {
-        score += game.pickupPrize();
+        score = score +  game.pickupPrize() + game.springTrap(px, py);
       }
       else if (command.equals("help") || command.equals("?"))
       {
@@ -116,7 +116,7 @@ public class EscapeRoom
         play = false;
       }
 
-      score +=game.springTrap(px, py);
+      score -= game.springTrap(px, py);
       
        // Check for location of the trap if the player is next to any trap square (istrap method) and if so, spring the trap (springTrap method)
       game.isTrap(60, 0);

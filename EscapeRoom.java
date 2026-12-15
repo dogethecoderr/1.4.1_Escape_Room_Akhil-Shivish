@@ -115,6 +115,11 @@ public class EscapeRoom
       {
         play = false;
       }
+      else if (command.equals("replay"))
+      {
+        game.replay();
+        score = 0;
+      }
 
       score -= game.springTrap(px, py);
       
